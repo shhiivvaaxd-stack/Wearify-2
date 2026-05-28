@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wearify | Add New Product</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Playfair+Display:wght@600;700&amp;family=Space+Mono:wght@400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#c6c6c6",
+                        "inverse-surface": "#2f3131",
+                        "surface-container": "#eeeeee",
+                        "on-error": "#ffffff",
+                        "outline-variant": "#cfc4c5",
+                        "outline": "#7e7576",
+                        "secondary": "#5e5e5e",
+                        "tertiary-fixed": "#e2e2e2",
+                        "secondary-container": "#e3e2e2",
+                        "surface-variant": "#e2e2e2",
+                        "error-container": "#ffdad6",
+                        "surface": "#f9f9f9",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary-fixed-dim": "#c7c6c6",
+                        "on-primary-fixed-variant": "#474747",
+                        "inverse-primary": "#c6c6c6",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "on-primary-container": "#848484",
+                        "inverse-on-surface": "#f0f1f1",
+                        "secondary-fixed": "#e3e2e2",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "on-background": "#1a1c1c",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-secondary-container": "#646464",
+                        "tertiary": "#000000",
+                        "surface-bright": "#f9f9f9",
+                        "on-tertiary-container": "#838484",
+                        "on-secondary-fixed-variant": "#464747",
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#1b1b1b",
+                        "tertiary-fixed-dim": "#c6c6c7",
+                        "background": "#f9f9f9",
+                        "primary-fixed": "#e2e2e2",
+                        "primary-container": "#1b1b1b",
+                        "on-secondary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#1a1c1c",
+                        "surface-container-low": "#f3f3f4",
+                        "on-surface-variant": "#4c4546",
+                        "surface-tint": "#5e5e5e",
+                        "on-surface": "#1a1c1c",
+                        "primary": "#000000",
+                        "on-tertiary-fixed": "#1a1c1c",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#dadada"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "16px",
+                        "edge-margin": "20px",
+                        "stack-sm": "8px",
+                        "section-gap": "64px",
+                        "gutter": "16px",
+                        "container-max": "1440px"
+                    },
+                    "fontFamily": {
+                        "title-lg": ["Inter"],
+                        "headline-sm": ["Playfair Display"],
+                        "label-caps": ["Inter"],
+                        "headline-sm-mobile": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "mono-data": ["Space Mono"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "title-lg": ["18px", {"lineHeight": "1.5", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-caps": ["11px", {"lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                        "headline-sm-mobile": ["20px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "mono-data": ["13px", {"lineHeight": "1", "letterSpacing": "-0.01em", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Custom scrollbar for a clean editorial look */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #000; }
+        
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-width: 2px !important;
+            border-color: #000 !important;
+        }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-32">
+<!-- Header Section -->
+<header class="sticky top-0 z-50 bg-background border-b border-primary px-edge-margin h-16 flex items-center justify-between">
+<button class="p-2 -ml-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="font-headline-sm-mobile text-headline-sm-mobile text-primary uppercase tracking-tight">Add New Product</h1>
+<button class="p-2 -mr-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-primary">close</span>
+</button>
+</header>
+<main class="max-w-screen-md mx-auto px-edge-margin pt-stack-md space-y-section-gap">
+<!-- Product Information Section -->
+<section class="space-y-stack-md">
+<div class="flex items-center gap-2 mb-4">
+<span class="font-label-caps text-label-caps text-primary bg-primary text-on-primary px-2 py-1">01</span>
+<h2 class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">General Information</h2>
+</div>
+<div class="space-y-stack-md">
+<div class="space-y-1">
+<label class="font-label-caps text-label-caps uppercase text-secondary">Product Name</label>
+<input class="w-full bg-transparent border border-primary p-3 font-body-md text-primary placeholder:text-outline" placeholder="e.g. Oversized Felted Wool Coat" type="text"/>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="space-y-1">
+<label class="font-label-caps text-label-caps uppercase text-secondary">Category</label>
+<div class="relative">
+<select class="w-full bg-transparent border border-primary p-3 appearance-none font-body-md text-primary">
+<option>Outerwear</option>
+<option>Knitwear</option>
+<option>Accessories</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-secondary">expand_more</span>
+</div>
+</div>
+<div class="space-y-1">
+<label class="font-label-caps text-label-caps uppercase text-secondary">Collection</label>
+<div class="relative">
+<select class="w-full bg-transparent border border-primary p-3 appearance-none font-body-md text-primary">
+<option>Autumn/Winter 24</option>
+<option>Spring/Summer 25</option>
+<option>Essentials</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none text-secondary">expand_more</span>
+</div>
+</div>
+</div>
+<div class="space-y-1">
+<label class="font-label-caps text-label-caps uppercase text-secondary">Editorial Description</label>
+<textarea class="w-full bg-transparent border border-primary p-3 font-body-md text-primary placeholder:text-outline resize-none" placeholder="Describe the silhouette, fabric composition, and heritage inspiration..." rows="4"></textarea>
+</div>
+</div>
+</section>
+<!-- Media Gallery Section -->
+<section class="space-y-stack-md">
+<div class="flex items-center gap-2 mb-4">
+<span class="font-label-caps text-label-caps text-primary bg-primary text-on-primary px-2 py-1">02</span>
+<h2 class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Media Assets</h2>
+</div>
+<div class="space-y-gutter">
+<!-- Dropzone -->
+<div class="border border-dashed border-primary bg-surface h-48 flex flex-col items-center justify-center space-y-2 group active:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl">upload_file</span>
+<span class="font-label-caps text-label-caps uppercase tracking-tighter">Upload Visual Assets</span>
+<span class="font-body-md text-xs text-secondary px-6 text-center">Drag and drop or tap to browse high-resolution campaign imagery.</span>
+</div>
+<!-- Horizontal Scroll Grid for Mobile -->
+<div class="flex overflow-x-auto space-x-4 no-scrollbar pb-2">
+<div class="relative flex-none w-32 h-44 border border-primary bg-surface-container overflow-hidden">
+<img alt="Product thumbnail" class="w-full h-full object-cover grayscale" data-alt="A moody, high-contrast monochrome studio photograph of a luxury fashion model wearing a heavy wool coat. The lighting is dramatic, casting deep shadows against a brutalist concrete background. The aesthetic is strictly minimalist and editorial, consistent with a high-end luxury fashion brand archive." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbK8uQvZkTISYEs6ZTHBfcc_TuGuI4fLd_N_i7uKG-2VqSx53qiT2sxKd4RJxbKe_IwqKsfpt7ryjUmOh0YX2wwmJLIGRUshTIXahW2li0_ZhHlvdCsDw_UFj77_xftaNb3fNWWOYogY_EyYfwU7YLYnSS0rtqieg-IxXje0kKfK8S3_dhXi-onURZqs6vYgSQoVxWa08JNYzqdHHmhZhwS_zamteWpD7DYocD-QNMrm6RcDUHHeq6eG4RDnFIFBzHxttzMBH0DDl-"/>
+<button class="absolute top-1 right-1 bg-white p-1 border border-black active:scale-90">
+<span class="material-symbols-outlined text-xs">close</span>
+</button>
+</div>
+<div class="relative flex-none w-32 h-44 border border-primary bg-surface-container overflow-hidden">
+<img alt="Product thumbnail" class="w-full h-full object-cover grayscale" data-alt="A detailed close-up shot of heavy charcoal wool fabric texture. The image uses sharp, direct lighting to emphasize the premium weave and craftsmanship of a luxury garment. Monochrome palette with deep blacks and stark highlights." src="https://lh3.googleusercontent.com/aida-public/AB6AXuALlqUqzVInXfd-a9IoNna5Y-dNTeS0EpPHxk62fPWbDtenLmwDnwB9amanfzGGFJEsUOOuZNuLmm18Kg7lB3eQgkw-cAsy8q1NDa2B6hk7cTTHmbDn_kZrvrNfFfv7dtupT5OHkD0e0ERsDzrfs-1zYdXTfUSHcHu2VS6gLIg10mXbR-vOkFJ-nIMzc_xvKe7RPDOW_UEM8NEqNYbKQRPCo0KdTKikHnXJuKfMN99uz8fgUeYHpuRqHH3Is4Id13lDJ7EuzZt-SFtG"/>
+<button class="absolute top-1 right-1 bg-white p-1 border border-black active:scale-90">
+<span class="material-symbols-outlined text-xs">close</span>
+</button>
+</div>
+<!-- Add Placeholder -->
+<button class="flex-none w-32 h-44 border border-primary border-dashed flex flex-col items-center justify-center text-secondary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-2xl">add</span>
+<span class="font-label-caps text-[10px] mt-2">ADD MORE</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Inventory & Pricing -->
+<section class="space-y-stack-md">
+<div class="flex items-center gap-2 mb-4">
+<span class="font-label-caps text-label-caps text-primary bg-primary text-on-primary px-2 py-1">03</span>
+<h2 class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Inventory &amp; Logistics</h2>
+</div>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="space-y-1">
+<label class="font-label-caps text-label-caps uppercase text-secondary">Price (USD)</label>
+<input class="w-full bg-transparent border border-primary p-3 font-mono-data text-primary" placeholder="1,250.00" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="font-label-caps text-label-caps uppercase text-secondary">SKU</label>
+<input class="w-full bg-transparent border border-primary p-3 font-mono-data text-primary" placeholder="WF-AW24-C01" type="text"/>
+</div>
+<div class="space-y-1 col-span-2">
+<label class="font-label-caps text-label-caps uppercase text-secondary">Stock Quantity</label>
+<input class="w-full bg-transparent border border-primary p-3 font-mono-data text-primary" placeholder="24" type="number"/>
+</div>
+</div>
+</section>
+<!-- Variants Section -->
+<section class="space-y-stack-md">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps text-primary bg-primary text-on-primary px-2 py-1">04</span>
+<h2 class="font-label-caps text-label-caps text-secondary uppercase tracking-widest">Sizing &amp; Variants</h2>
+</div>
+<button class="text-primary underline font-label-caps text-label-caps">ADD NEW</button>
+</div>
+<div class="space-y-2">
+<!-- Variant Row -->
+<div class="flex items-center justify-between p-4 border border-primary bg-surface-container-low">
+<div>
+<div class="font-title-lg text-primary text-sm">Standard Black / Small</div>
+<div class="font-mono-data text-xs text-secondary mt-1">Price Adj: +$0.00</div>
+</div>
+<div class="flex gap-2">
+<button class="p-1 hover:text-primary text-secondary">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-1 hover:text-error text-secondary">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</div>
+<!-- Variant Row -->
+<div class="flex items-center justify-between p-4 border border-primary bg-surface-container-low">
+<div>
+<div class="font-title-lg text-primary text-sm">Standard Black / Medium</div>
+<div class="font-mono-data text-xs text-secondary mt-1">Price Adj: +$0.00</div>
+</div>
+<div class="flex gap-2">
+<button class="p-1 hover:text-primary text-secondary">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-1 hover:text-error text-secondary">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Actions -->
+<footer class="fixed bottom-0 left-0 right-0 z-50 bg-background border-t border-primary p-edge-margin grid grid-cols-2 gap-gutter">
+<button class="w-full bg-transparent border border-primary py-4 font-label-caps text-label-caps uppercase tracking-widest active:bg-surface-container-high transition-colors">
+            Save Draft
+        </button>
+<button class="w-full bg-primary text-on-primary py-4 font-label-caps text-label-caps uppercase tracking-widest active:opacity-90 transition-opacity">
+            Publish Product
+        </button>
+</footer>
+<!-- Simple Interactivity for form inputs focus simulation -->
+<script>
+        document.querySelectorAll('input, select, textarea').forEach(el => {
+            el.addEventListener('focus', () => {
+                el.parentElement.querySelector('label').classList.add('text-primary');
+            });
+            el.addEventListener('blur', () => {
+                el.parentElement.querySelector('label').classList.remove('text-primary');
+            });
+        });
+
+        // Simple mock for "publishing" feedback
+        const publishBtn = document.querySelectorAll('button')[document.querySelectorAll('button').length - 1];
+        publishBtn.addEventListener('click', () => {
+            publishBtn.innerText = "PROCESSING...";
+            setTimeout(() => {
+                publishBtn.innerText = "PUBLISHED";
+                setTimeout(() => {
+                    publishBtn.innerText = "PUBLISH PRODUCT";
+                }, 2000);
+            }, 1000);
+        });
+    </script>
+</body></html>
